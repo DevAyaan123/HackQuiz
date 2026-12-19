@@ -1,46 +1,239 @@
+<!DOCTYPE html>
 <html>
-    <head>
-       <Title> All About trains! </Title>
-       <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-       <style>
-           body { font-family: 'Nunito', sans-serif; color: #2d264b; line-height: 1.5; }
-           h1, h2, caption, th { font-family: 'Fredoka', sans-serif; color: #4b3f72; }
-           table { width: 100%; border-collapse: collapse; background-color: #fff; margin-top: 10px; }
-           th { background-color: #6a5acd; color: white; padding: 10px; border: 1px solid #b8b0d8; }
-           td { padding: 10px; border: 1px solid #b8b0d8; vertical-align: top; }
-       </style>
-    </head>
-    <body style="background-color: #E6E6FA;">
-        
-        <H1>Hello all!!</H1>
-        <p>today I made an website and challange yall to read the data and answer the questions!</p>
-            <h2>Read the data </h2>
-            <p>As far as we know the world has approximately 37000 train stations and thats a huge number!! So will u be counting? <s>Definitely not!</s> so lets start our journey </p>
-        <h2>Introduction to trains</h2>
-        <p>Trains are a form of transportation that run on tracks and are used to make people go from place to place <img src="images1.jpeg" alt="Train" width="500" height="300"></p> 
-        <h2>History of Trains</h2>
-        <p>The history of trains is a fascinating one, spanning several centuries and involving many innovations and developments. the first tain was started in 1804 by Richard Trevithick.It was started in south wales which was a steam locomotive</p>
-        <h2>Types Of trains</h2>
-        <p>In a world of ~8.33 billion people,aand 195 countries trains are an essential part of the transportation infrastructure.
-            +The most common trains are passenger trains. they carry a lots of peopkle from one place to other
-            +Luxary trains vs High Speed trains vs Common Trains
-              <table>
-  <h3><caption>Luxary trains vs High Speed trains vs Common Trains</caption></h3>
-  <thead>
-    <tr>
-      <th>Luxary train</th>
-      <th>High speed trains</th>
-      <th>Common trains</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Luxary most spacious and comfortable and are used by less people. have privtae lounges and sky views and even roome!!</td>
-      <td>High speed trains are designed for rapid travel and are typically used for long-distance journeys.</td>
-      <td>Common trains are the most basic type of train and are used for local transportation.</td>
-    </tr>
-  </tbody>
-</table>
-</p>
-    </body>
+<head>
+    <title>All About Trains!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; color: #2d264b; line-height: 1.5; background-color: #E6E6FA; }
+        h1, h2, caption, th { font-family: 'Fredoka', sans-serif; color: #4b3f72; }
+        table { width: 100%; border-collapse: collapse; background-color: #fff; margin-top: 10px; }
+        th { background-color: #6a5acd; color: white; padding: 10px; border: 1px solid #b8b0d8; }
+        td { padding: 10px; border: 1px solid #b8b0d8; vertical-align: top; }
+        #output {
+            background-color: #ffffff;
+            border: 2px solid #6a5acd;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>Hello all!!</h1>
+    <p>today I made an website and challange yall to read the data and answer the questions!</p>
+    
+    <h2>Read the data</h2>
+    <p>As far as we know the world has approximately 37000 train stations and thats a huge number!! So will u be counting? <s>Definitely not!</s> so lets start our journey</p>
+    
+    <h2>Introduction to trains</h2>
+    <p>Trains are a form of transportation that run on tracks and are used to make people go from place to place <img src="images1.jpeg" alt="Train" width="500" height="300"></p> 
+    
+    <h2>History of Trains</h2>
+    <p>The history of trains is a fascinating one, spanning several centuries and involving many innovations and developments. the first tain was started in 1804 by Richard Trevithick. It was started in south wales which was a steam locomotive</p>
+    
+    <h2>Types Of trains</h2>
+    <p>In a world of ~8.33 billion people, and 195 countries trains are an essential part of the transportation infrastructure.
+        +The most common trains are passenger trains. they carry a lots of people from one place to other
+        +Luxary trains vs High Speed trains vs Common Trains
+    </p>
+    <table>
+        <caption><h3>Luxary trains vs High Speed trains vs Common Trains</h3></caption>
+        <thead>
+            <tr>
+                <th>Luxary train</th>
+                <th>High speed trains</th>
+                <th>Common trains</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Luxary most spacious and comfortable and are used by less people. have private lounges and sky views and even rooms!!</td>
+                <td>High speed trains are designed for rapid travel and are typically used for long-distance journeys.</td>
+                <td>Common trains are the most basic type of train and are used for local transportation.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h1>Quiz time!! Get ready!!</h1>
+
+    <div id="output"></div>
+
+    <input type="text" id="userInput" placeholder="type here..." style="width: 500px; padding: 5px;" autofocus>
+    <button onclick="handleEnter()" style="padding: 5px 15px;">Enter</button>
+
+    <script>
+        const outputBox = document.getElementById('output');
+        const inputField = document.getElementById('userInput');
+
+        let waitingForInput = null;
+
+        function printLog(text = '') {
+            outputBox.textContent += text + '\n';
+            outputBox.scrollTop = outputBox.scrollHeight;
+        }
+
+        function askInput(promptText) {
+            printLog(promptText);
+            inputField.disabled = false;
+
+            return new Promise(resolve => {
+                waitingForInput = resolve;
+                inputField.focus();
+            });
+        }
+
+        function handleEnter() {
+            if (waitingForInput) {
+                let val = inputField.value.trim();
+                if (val === '') return;
+
+                inputField.value = '';
+                printLog('> ' + val);
+
+                let resolveFn = waitingForInput;
+                waitingForInput = null;
+                inputField.disabled = true;
+
+                resolveFn(val);
+            }
+        }
+
+        inputField.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleEnter();
+        });
+
+        async function ask_question(q, o1, o2, o3, o4, correctIdx) {
+            printLog("");
+            printLog(q);
+            printLog(`1. ${o1}`);
+            printLog(`2. ${o2}`);
+            printLog(`3. ${o3}`);
+            printLog(`4. ${o4}`);
+
+            let ans;
+
+            while (true) {
+                ans = await askInput("Choose the correct option (1-4): ");
+                if (["1", "2", "3", "4"].includes(ans)) {
+                    break;
+                }
+                printLog("Invalid answer! Please enter 1, 2, 3, or 4.");
+            }
+
+            let allOpts = [o1, o2, o3, o4];
+
+            if (Number(ans) - 1 === correctIdx) {
+                printLog("CORRECT! YAHOOOO!!");
+                return true;
+            } else {
+                let rightOpt = allOpts[correctIdx];
+                printLog("WRONG!");
+                printLog("The correct answer was: " + rightOpt);
+                return false;
+            }
+        }
+
+        async function quiz_game() {
+            printLog("========================================");
+            printLog("       WELCOME TO Train O pidea QUIZ!");
+            printLog("========================================");
+
+            let totalScore = 0;
+
+            const questions = [
+                [
+                    "when was the first train invented?",
+                    "1804",
+                    "1825",
+                    "1840",
+                    "1860",
+                    0
+                ],
+                [
+                    "Who made it??",
+                    "me:)<",
+                    "Nicola tesla",
+                    "Alice ",
+                    "Richard Trevithick ",
+                    3
+                ],
+                [
+                    "What is Train??",
+                    "A car used by people",
+                    "A global network supporting young makers and programmers",
+                    "A moving thing on tracks",
+                    "ferry or ferrari?",
+                    2
+                ],
+            ];
+
+            for (let i = 0; i < questions.length; i++) {
+                printLog("");
+                printLog("QUESTION " + (i + 1) + " OF " + questions.length);
+
+                let correct = await ask_question(...questions[i]);
+
+                if (correct) {
+                    totalScore++;
+                }
+
+                printLog("Current score: " + totalScore);
+            }
+
+            printLog("");
+            printLog("========================================");
+            printLog("           QUIZ COMPLETED!");
+            printLog("========================================");
+
+            printLog("Your final score: " + totalScore + " out of " + questions.length);
+
+            let percentage = (totalScore / questions.length) * 100;
+
+            printLog("Percentage: " + percentage.toFixed(1) + "%");
+
+            if (percentage === 100) {
+                printLog("PERFECT SCORE!");
+                printLog("YOU ARE A CODING GENIUS!");
+            } else if (percentage >= 75) {
+                printLog("EXCELLENT!");
+                printLog("YOU ARE A CODING CHAMPION!");
+            } else if (percentage >= 50) {
+                printLog("GOOD JOB! KEEP LEARNING!");
+            } else {
+                printLog("KEEP PRACTISING! YOU CAN DO IT!");
+            }
+        }
+
+        async function main() {
+            inputField.disabled = true;
+
+            await quiz_game();
+
+            printLog("");
+            printLog("========================================");
+            printLog("         THANK YOU FOR PLAYING!");
+            printLog("========================================");
+
+            inputField.disabled = true;
+
+            const restartButton = document.createElement("button");
+            restartButton.textContent = "RESTART QUIZ";
+            restartButton.style.padding = "8px 18px";
+            restartButton.style.marginLeft = "10px";
+            restartButton.style.cursor = "pointer";
+            restartButton.onclick = () => location.reload();
+
+            document.body.appendChild(restartButton);
+        }
+
+        main();
+    </script>
+</body>
 </html>
+
